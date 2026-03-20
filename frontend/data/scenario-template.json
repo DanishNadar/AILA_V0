@@ -1,0 +1,23 @@
+[
+  {
+    "id": "example-scenario-id",
+    "title": "Scenario title",
+    "description": "One sentence summary of the situation.",
+    "userRole": "the leadership role the learner is playing",
+    "counterpartName": "Name of the AI counterpart",
+    "counterpartRole": "the other person in the conversation",
+    "setting": "where the conversation is happening",
+    "premise": "what happened leading into the conversation",
+    "tension": "what makes the situation difficult",
+    "desiredOutcome": "what good leadership would accomplish here",
+    "counterpartStyle": "how the counterpart tends to communicate",
+    "hiddenContext": "private context the counterpart knows",
+    "openingMessage": "the first thing the counterpart says when the scenario starts",
+    "focus": ["leadership skill one", "leadership skill two"],
+    "successSignals": ["what good leadership would sound like", "another signal"],
+    "reflectionQuestions": ["question one", "question two"],
+    "temperature": 0.35,
+    "maxResponseTokens": 140,
+    "maxCoachTokens": 110
+  }
+]

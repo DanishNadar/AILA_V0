@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self' data:; media-src 'self' blob:; base-uri 'self'; form-action 'self'">
+  <title>AILA Leadership Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AILA</p>
+        <h1 id="appTitle">Leadership Studio</h1>
+        <p class="subhead">Practice difficult conversations, reflect on your choices, and coach yourself toward stronger leadership habits.</p>
+        <div class="hero-badges">
+          <span class="badge">Fast Groq responses</span>
+          <span class="badge">Server-side speech to text</span>
+          <span class="badge">Scenario-ready MVP</span>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="stat-box">
+          <span class="stat-label">Provider</span>
+          <strong id="providerLabel">Loading</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Chat model</span>
+          <strong id="modelLabel">Loading</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Privacy mode</span>
+          <strong id="privacyLabel">Loading</strong>
+        </div>
+      </aside>
+    </header>
+
+    <main class="layout">
+      <section class="panel control-panel">
+        <div class="section-head compact">
+          <h2>Practice setup</h2>
+          <p>Pick a preset or import more scenarios for this session.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="scenarioSelect">Preset scenario</label>
+          <select id="scenarioSelect"></select>
+          <p id="scenarioDescription" class="field-note"></p>
+        </div>
+
+        <div class="field-group card-grid">
+          <article class="mini-card">
+            <span class="mini-label">Your role</span>
+            <div id="userRoleText">—</div>
+          </article>
+          <article class="mini-card">
+            <span class="mini-label">Counterpart</span>
+            <div id="counterpartText">—</div>
+          </article>
+          <article class="mini-card wide">
+            <span class="mini-label">Leadership focus</span>
+            <div id="focusText">—</div>
+          </article>
+        </div>
+
+        <div class="button-row wrap-row">
+          <button id="resetBtn" class="btn secondary" type="button">Restart scenario</button>
+          <label class="btn ghost file-label">
+            Import scenarios
+            <input id="scenarioImportInput" type="file" accept="application/json" hidden />
+          </label>
+          <button id="exportTemplateBtn" class="btn ghost" type="button">Download template</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <label for="composer">Your response</label>
+          <textarea id="composer" rows="5" placeholder="Type what you would say as the leader."></textarea>
+          <p class="field-note">Press Enter to send. Use Shift + Enter for a new line.</p>
+        </div>
+
+        <div class="button-row wrap-row">
+          <button id="sendBtn" class="btn primary" type="button">Send</button>
+          <button id="recordBtn" class="btn secondary" type="button">Record with mic</button>
+          <button id="stopRecordBtn" class="btn ghost hidden" type="button">Stop</button>
+          <label class="btn ghost file-label">
+            Upload audio
+            <input id="audioUploadInput" type="file" accept="audio/*" hidden />
+          </label>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="mini-label">Status</span>
+            <div id="statusText">Loading</div>
+          </article>
+          <article class="status-card">
+            <span class="mini-label">Microphone</span>
+            <div id="micText">Checking</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel conversation-panel">
+        <div class="section-head">
+          <h2>Conversation</h2>
+          <p id="openingContext">The AI counterpart will open the scenario once it is loaded.</p>
+        </div>
+        <div id="conversationLog" class="conversation-log"></div>
+      </section>
+
+      <aside class="panel coach-panel">
+        <div class="section-head">
+          <h2>Coaching view</h2>
+          <p>After each turn, AILA gives you a brief reflection to sharpen your next move.</p>
+        </div>
+        <div id="coachState" class="coach-state">Send a message to get coaching feedback.</div>
+        <div id="coachCards" class="coach-cards hidden">
+          <article class="coach-card">
+            <span class="mini-label">What you did well</span>
+            <p id="coachStrength">—</p>
+          </article>
+          <article class="coach-card">
+            <span class="mini-label">Watch out for</span>
+            <p id="coachWatchOut">—</p>
+          </article>
+          <article class="coach-card">
+            <span class="mini-label">Best next move</span>
+            <p id="coachNextMove">—</p>
+          </article>
+          <article class="coach-card">
+            <span class="mini-label">Reflection question</span>
+            <p id="coachQuestion">—</p>
+          </article>
+        </div>
+        <div class="section-head lower-gap">
+          <h3>Scenario reflection prompts</h3>
+        </div>
+        <ul id="reflectionList" class="reflection-list"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="termsDialog" class="terms-dialog">
+    <form method="dialog" class="terms-content" id="termsForm">
+      <div class="terms-head">
+        <p class="eyebrow">Before you begin</p>
+        <h2 id="termsTitle">Terms of Use</h2>
+        <p id="termsSummary" class="subhead small"></p>
+      </div>
+      <div id="termsSections" class="terms-sections"></div>
+      <label class="checkbox-row">
+        <input id="termsCheckbox" type="checkbox" />
+        <span id="termsAcceptanceLabel">I agree to continue.</span>
+      </label>
+      <p id="termsFooter" class="field-note"></p>
+      <div class="button-row end-row">
+        <button id="termsAcceptBtn" class="btn primary" type="submit" disabled>Agree and continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/build-info.js"></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "aila-groq-vercel",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev-server.mjs",
+    "smoke": "node smoke-test.mjs",
+    "validate:scenarios": "node validate-scenarios.mjs"
+  }
+}
